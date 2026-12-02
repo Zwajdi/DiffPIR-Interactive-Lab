@@ -1,0 +1,15 @@
+--extra-index-url https://download.pytorch.org/whl/cu117
+numpy==1.26.4
+Pillow==10.4.0
+PyYAML==6.0.2
+torch==1.13.0+cu117
+torchvision==0.14.0+cu117
+opencv-python==4.7.0.72
+hdf5storage==0.1.19
+h5py==3.8.0
+blobfile==2.0.1
+matplotlib==3.6.3
+scipy==1.10.0
+lpips==0.1.4
+tqdm
+pyinstaller==6.11.1

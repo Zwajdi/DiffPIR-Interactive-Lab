@@ -1,4 +1,8 @@
 .venv/
+.venv-desktop/
 __pycache__/
 DiffPIR/
 runs/
+build/
+dist/
+*.spec

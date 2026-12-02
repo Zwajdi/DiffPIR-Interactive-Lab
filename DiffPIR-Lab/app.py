@@ -66,6 +66,7 @@ elif page in ['Restauration réelle','Optimisation']:
     if page=='Optimisation':
         variable=st.selectbox('Variable à étudier',['lambda_','zeta','iter_num']); values=st.text_input('Valeurs séparées par virgules',{'lambda_':'3,7,12','zeta':'0,0.3,0.8','iter_num':'20,50,100'}[variable]); st.caption('Une variable à la fois; même image et seed. Chaque essai recharge le modèle.')
     if st.button('Lancer les expériences' if page=='Optimisation' else 'Lancer DiffPIR',type='primary'):
+        st.session_state.pop('last_run', None)
         try:
             configs=[p]
             if page=='Optimisation':
