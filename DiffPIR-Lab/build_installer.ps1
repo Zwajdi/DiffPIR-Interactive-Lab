@@ -104,7 +104,15 @@ if ($IncludeLocalCheckpoints) {
         throw "No local .pt checkpoint was found to include in the installer."
     }
     foreach ($checkpoint in $Checkpoints) {
-        Copy-Item $checkpoint.FullName -Destination $ModelDestination -Force
+        $checkpointName = if ($checkpoint.Name -eq "ffhq_10m.pt") {
+            "diffusion_ffhq_10m.pt"
+        } else {
+            $checkpoint.Name
+        }
+        Copy-Item $checkpoint.FullName -Destination (Join-Path $ModelDestination $checkpointName) -Force
+    }
+    if (-not (Test-Path (Join-Path $ModelDestination "diffusion_ffhq_10m.pt"))) {
+        throw "The default FFHQ checkpoint is missing. Include diffusion_ffhq_10m.pt or ffhq_10m.pt."
     }
 }
 

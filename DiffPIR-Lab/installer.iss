@@ -1,5 +1,5 @@
 #define AppName "DiffPIR Interactive Lab"
-#define AppVersion "1.0.0"
+#define AppVersion "1.0.1"
 #define AppPublisher "DiffPIR Interactive Lab"
 #define AppExeName "DiffPIRLab.exe"
 
